@@ -77,11 +77,11 @@ RAVEN-MAX is a Variational Autoencoder (VAE) with the following components:
 ### Loss Function
 Multi-objective optimization combining:
 
-$$\text{total\_cost} = \text{ELBO} + \lambda_{\text{div}} \cdot L_{\text{diversity}} + w_{\text{MI}} \cdot L_{\text{InfoNCE}}$$
+$$\text{total cost} = \text{ELBO} + \lambda_{div} \cdot L_{diversity} + w_{MI} \cdot L_{InfoNCE}$$
 
 where:
 
-$$\text{ELBO} = \alpha \cdot L_{\text{recon}} + \beta \cdot \text{kl\_anneal} \cdot L_{\text{KL}}$$
+$$\text{ELBO} = \alpha \cdot L_{recon} + \beta \cdot \text{kl anneal} \cdot L_{KL}$$
 
 - **$L_{\text{recon}}$**: Cross-entropy for BoW (discrete) or MSE for embeddings (continuous)
 - **$L_{\text{KL}}$**: Divergence between latent posterior and Logistic-Normal prior
@@ -90,7 +90,7 @@ $$\text{ELBO} = \alpha \cdot L_{\text{recon}} + \beta \cdot \text{kl\_anneal} \c
 
 ### Annealing Schedules
 - **KL Annealing**: Ramps from 0 → 1 over first 50% of training (prevents posterior collapse)
-- **MI Annealing**: Ramps from 0 → mi_base over first 30% of training (stable semantic alignment)
+- **MI Annealing**: Ramps from 0 → `mi_base` over first 30% of training (stable semantic alignment)
 
 
 
