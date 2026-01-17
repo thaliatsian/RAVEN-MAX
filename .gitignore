@@ -1,0 +1,6 @@
+__pycache__
+*/__pycache__
+
+temp_run_outputs
+batch_results.*
+run_batch.sh
